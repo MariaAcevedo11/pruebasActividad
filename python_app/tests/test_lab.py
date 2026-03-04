@@ -1,18 +1,22 @@
 import pytest
 
-from palindromo import es_palindromo
-from utils import suma
-
-def test_ejemplo_siembra():
-    assert True
+from python_app.utils import suma
+from python_app.palindromo import es_palindromo
 
 # pruebas para la función es_palindromo
 
-def test_es_palindromo():
-    assert es_palindromo("radar") is True
-    assert es_palindromo("anita lava la tina") is True
-    assert es_palindromo("") is True
-    assert es_palindromo("Radar") is True
+def test_es_palindromo_radar():
+    assert es_palindromo("Radar")
+
+def test_es_palindromo_anita():
+    assert es_palindromo("anita lava la tina")
+
+def test_es_palindromo_python():
+    assert not es_palindromo("python")
+
+def test_es_palindromo_vacio():
+    assert es_palindromo("")
+
 
 def test_no_es_palindromo():
     with pytest.raises(ValueError):
